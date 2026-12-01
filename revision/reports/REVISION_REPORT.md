@@ -1,4 +1,4 @@
-# NN-A95819 — Revision report: analyses and results by reviewer comment
+# Revision report: analyses and results by reviewer comment
 
 _Last updated: 2026-10-14 (metadata v2: `Human_Samples_Combined_Metadata_v2.xlsx`; legacy `Braak Stage` column deprecated, see deep dive F). All analyses live in `revision/` (scripts → executed notebooks → results). Changes to the original workflow are listed in `reports/CHANGELOG.md`; the original code is frozen in `_snapshot_original_code_2026-10-13/`._
 

@@ -1,7 +1,7 @@
 """Fig. 2A (right) and Fig. 3A: astrocyte / microglia subpopulation composition by region in the snRNA-seq data.
 
 The original panel was a bar plot of the pooled subtype proportions per region (all nuclei of a region pooled, no
-per-sample information). Nature Neuroscience does not accept bar graphs for statistics, so it is redrawn as box plots of
+per-sample information). the journal does not accept bar graphs for statistics, so it is redrawn as box plots of
 the per-sample fractions:
   - unit = snRNA-seq sample (donor x region); samples with >= 20 nuclei of the cell type (as step 08)
   - fraction of each subpopulation within the cell type

@@ -32,7 +32,7 @@ DATE = datetime.date.today().isoformat()
 
 SLIDES = [
     dict(kind="title", title="Glial programmes stratify\nParkinson's disease donors",
-         sub="NN-A95819 · revision analyses — robustness, covariates, differential expression, external validation"),
+         sub="PD striatum glia · revision analyses — robustness, covariates, differential expression, external validation"),
     dict(kind="stats", title="Five results that answer the reviewers",
          stats=[("53 / 54", "classifiable donors keep their v1 group under 11 independent classification schemes", UPR),
                 ("OR 5.2", "programme enrichment in PD after adjusting for age, sex, PMI, brain bank, region (p = 0.018)", INK),

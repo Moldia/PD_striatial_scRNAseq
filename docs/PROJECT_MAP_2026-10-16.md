@@ -1,4 +1,4 @@
-# PD striatum — glial multicellular programs (Barba-Reyes, Marco Salas et al.; NN-A95819)
+# PD striatum — glial multicellular programs (Barba-Reyes, Marco Salas et al.; preprint doi:10.21203/rs.3.rs-9520754/v1)
 
 This folder holds the code for the whole project. The original submission analyses live in `sc_exploration/`, `st_exploration/` and `ngs_exploration/`; everything added for the revision lives in `revision/`. This file is the map: it lists every analysis in the order it has to run, from data to figures, and says which analyses the revision replaced.
 

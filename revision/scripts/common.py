@@ -1,4 +1,4 @@
-"""Shared paths, metadata harmonisation and helpers for the NN revision reanalysis.
+"""Shared paths, metadata harmonisation and helpers for the revision reanalysis.
 
 Analysis unit = donor x region ("unit" = f"{Subject}_{Region}"), per revision decision 2026-10-13.
 """

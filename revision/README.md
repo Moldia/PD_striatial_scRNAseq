@@ -1,4 +1,4 @@
-# Revision analyses (NN-A95819)
+# Revision analyses
 
 Every analysis added or redone for the revision. Each step has a **script** (`scripts/`, the tested code), a **SLURM file** (`slurm/`), an **executed notebook** (`notebooks/`, shows the outputs) and writes to `results/<step>/` and `figures/<step>/`. The project-wide map, including the original analyses, is `../README.md`.
 

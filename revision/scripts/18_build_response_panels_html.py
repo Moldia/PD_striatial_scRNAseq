@@ -191,7 +191,7 @@ C = [
   ask="72 unannotated Excel sheets in one file.",
   ans="One file per Extended Data Table (1–8, plus 9–11 new) with an index, a legend sheet per file and descriptive sheet names."),
  dict(rv="R1", lab="Major 21", title="Figure legibility", st="green", src=DOC,
-  ask="Several panels are not legible.", ans="Export artefact; font sizes fixed per Nature Neuroscience policy."),
+  ask="Several panels are not legible.", ans="Export artefact; font sizes fixed per journal policy."),
  dict(rv="R1", lab="Minor 2", title="Consensus LB criteria", st="green", src=DOC,
   ask="Add the consensus LB disease category (PMID 33399945).", ans="Added per donor to Extended Data Table 1."),
  dict(rv="R1", lab="Minor 3", title="Donor age in Fig. 1A", st="green", src=DOC, refs=[2],

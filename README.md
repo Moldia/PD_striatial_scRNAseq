@@ -2,8 +2,7 @@
 
 Code used to analyse the single-nucleus RNA-seq (snRNA-seq) data of the human striatum in Parkinson's disease (PD), for
 
-> **Glial multicellular programs reveal distinct patient stratification in Parkinson's disease.**
-> Barba-Reyes, Marco Salas *et al.* (revised manuscript, *Nature Neuroscience*, 2026).
+> Munoz-Manchado A, Barba Reyes JM, Marco Salas S, González Ulloa G, Harder L, Rafati N, Chatzinikolaou M, Theis FJ, Hyman B, Serrano-Pozo A, Nilsson M. *Glial multicellular programs reveal distinct patient stratification in Parkinson's disease.* Research Square (preprint), 2026. DOI: [10.21203/rs.3.rs-9520754/v1](https://doi.org/10.21203/rs.3.rs-9520754/v1)
 
 The spatial transcriptomics (Xenium) code is in the companion repository **[Moldia/PD_striatal_xenium](https://github.com/Moldia/PD_striatal_xenium)**. Analyses that combine both modalities, such as snRNA-seq vs Xenium agreement or label transfer to Xenium, are in this repository. Copies of the spatial ones are also in the Xenium repository.
 
@@ -134,3 +133,13 @@ Script numbers, file names and folder layout are the same as in the working copy
 ## Contact
 
 S. Marco Salas (snRNA-seq revision, Xenium) and A. B. Muñoz-Manchado (corresponding author). Please open an issue for questions about the code.
+
+## Citation
+
+If you use this code, please cite the preprint:
+
+> Munoz-Manchado A, Barba Reyes JM, Marco Salas S, González Ulloa G, Harder L, Rafati N, Chatzinikolaou M, Theis FJ, Hyman B, Serrano-Pozo A, Nilsson M. *Glial multicellular programs reveal distinct patient stratification in Parkinson's disease.* Research Square (preprint), 2026. DOI: [10.21203/rs.3.rs-9520754/v1](https://doi.org/10.21203/rs.3.rs-9520754/v1)
+
+## License
+
+MIT License; see [`LICENSE`](LICENSE). The license covers the code. The data are under the terms of their repositories (see the paper's Data availability statement).

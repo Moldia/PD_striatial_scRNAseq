@@ -6,7 +6,7 @@ the local Xenium notebooks, the 2026-10-13 snapshot or github.com/Moldia/PD_stri
 Rebuilt from the annotated Xenium object so that every element is defined:
   - unit = Xenium sample (one section per donor x region; 12 PD and 12 control donors per region)
   - cells of the cell type in the domain 'Striatal grey matter'; fraction of each subpopulation within the cell type
-  - box plots (Nature Neuroscience does not accept bar graphs for statistics): centre line = median, box = 25th-75th
+  - box plots (the journal does not accept bar graphs for statistics): centre line = median, box = 25th-75th
     percentiles, whiskers = the most extreme samples within 1.5 x IQR of the box; dots = all individual samples
   - test: Mann-Whitney U (two-sided) on the CLR-transformed fractions (pseudocount 0.5 cell), PD vs control within each
     region, BH within cell type x region (as the snRNA-seq composition analysis, step 08)

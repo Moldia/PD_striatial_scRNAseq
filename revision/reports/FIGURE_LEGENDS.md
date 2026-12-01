@@ -1,4 +1,4 @@
-# Figure legends — revision figures (NN-A95819)
+# Figure legends — revision figures
 
 _Written 2026-10-14 from the code that draws each figure (`revision/scripts/`). Numbering follows the Response Figures of the point-by-point response and the panels page; figures not used in the response are listed at the end. Paths are relative to `/ictstr01/home/icb/sergio.salas/notebooks/pd_striatum/`, and every figure exists as an editable PDF and a PNG with the same name._
 

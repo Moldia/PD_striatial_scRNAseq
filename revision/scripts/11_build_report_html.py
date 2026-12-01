@@ -55,7 +55,7 @@ def main():
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PD Striatum Revision</title><style>{CSS}</style></head>
 <body><button class="toggle" onclick="var r=document.documentElement;r.dataset.theme=(r.dataset.theme==='dark'?'light':'dark')">theme</button>
-<div class="wrap"><nav><div style="font-weight:700;margin-bottom:6px">NN-A95819 revision</div>{nav}</nav><main>{html}</main></div></body></html>"""
+<div class="wrap"><nav><div style="font-weight:700;margin-bottom:6px">PD striatum revision</div>{nav}</nav><main>{html}</main></div></body></html>"""
     OUT.write_text(page)
     print(f"wrote {OUT} ({OUT.stat().st_size/1e6:.1f} MB), {len(items)} sections")
 

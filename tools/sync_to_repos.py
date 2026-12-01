@@ -336,6 +336,19 @@ def post_sync():
         jr.write_text(first + "\n\n" + JUANMA_NOTE + rest)
 
 
+# The work is cited as the preprint (Research Square, doi:10.21203/rs.3.rs-9520754/v1) (decision 2026-12-01):
+# mentions of the journal submission in published code/text are made neutral.
+JOURNAL_SUBS = [tuple(x) for x in json.load(open(KEY_TSV.parent / "journal_subs.json"))]   # (old, new) pairs, private
+
+
+def journal_neutral(text):
+    n = 0
+    for a, b in JOURNAL_SUBS:
+        n += text.count(a)
+        text = text.replace(a, b)
+    return text, n
+
+
 # ----------------------------------------------------------------------------------------------- run
 def main(dry=False):
     repos = {"sc": SC_REPO, "xe": XE_REPO}
@@ -366,6 +379,13 @@ def main(dry=False):
             data = text.encode()
         else:
             data = src.read_bytes()
+        if ext in CODE_EXT | TEXT_EXT and not (kw.get("doc") and "_tools" in str(src)):
+            t2, nj = journal_neutral(data.decode())
+            if nj:
+                data = t2.encode()
+                if ext == ".py":
+                    compile(t2, rel, "exec")
+                notes = list(notes) + [f"{nj} journal/manuscript-number mention(s) -> neutral wording (cited as preprint)"]
         if not dry:
             dst.parent.mkdir(parents=True, exist_ok=True)
             dst.write_bytes(data)

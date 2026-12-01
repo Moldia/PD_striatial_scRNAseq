@@ -377,7 +377,7 @@ Format: what changed · original behaviour (file) · new behaviour (file) · why
   comment (R3 minors split) with status green (complete, figure where needed) / amber (partly) / red (not answered),
   answer source (plain doc text vs Claude suggestion awaiting accept), "Still missing" and "Cleanup" lists, and the
   Response Figures 1–27 in the doc numbering (23–27 read from figures/30_*, 31_*, 32_*). Images > 1.5 MB are embedded
-  as JPEG. Result: 29 green, 12 amber, 4 red. Republished to the NN-A95819 Response Panels artifact.
+  as JPEG. Result: 29 green, 12 amber, 4 red. Republished to the Response Panels page.
 - Found: files Response_Figure_08_* (snRNA vs Xenium) and _09_* (spatial maps) are swapped relative to the doc (doc 8 =
   spatial maps); response_figures/Response_Figure_27_deg_marker_overlap.* collides with doc RF27 (Menon); RF22
   (Hotspot modules) has no file; R3.2 and R1.13 quote different Reactive/UPR odds ratios.
@@ -1039,7 +1039,7 @@ Format: what changed · original behaviour (file) · new behaviour (file) · why
 - Legend sheets: Description / Methods / Supports. Dropped "Source files"; methods texts rewritten without script numbers, file paths, code labels or revision dates. Source paths remain in the script.
 - README rewritten as a plain table list. Old folder moved to `deliverables/_superseded_2026-12-01_Extended_Data_Tables_revision/`. Data unchanged (same run, audit 0 raw donor IDs). Log: `logs/62_supp_tables_2026-12-01.log`.
 
-## 2026-12-01 — Composition panels as box plots (Nature Neuroscience: no bar graphs for statistics)
+## 2026-12-01 — Composition panels as box plots (journal policy: no bar graphs for statistics)
 - `scripts/64_fig2d_3d_xenium_gm_composition.py`: Fig. 2D/3D bars ± SEM → box plots (median, IQR, whiskers 1.5 × IQR, no
   flier markers, all samples as dots). Data and tests unchanged (min q 0.18). summary_tests.csv now has median/q1/q3 + mean (SEM dropped).
 - New `scripts/65_fig2a_3a_region_composition.py`: Fig. 2A right / 3A right (snRNA-seq subtype composition by region),

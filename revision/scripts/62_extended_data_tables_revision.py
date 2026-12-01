@@ -1,4 +1,4 @@
-"""62. Revised set of Supplementary Tables (1-21; formerly "Extended Data Tables") for the Nature Neuroscience revision, one Excel file per table.
+"""62. Revised set of Supplementary Tables (1-21; formerly "Extended Data Tables") for the revision, one Excel file per table.
 
 Same layout as scripts 33 / 33b / 33c: every file starts with a "Legend" sheet (title, description, how the table was
 generated, the figure panels it supports, source files, one line per sheet and column definitions), followed by data

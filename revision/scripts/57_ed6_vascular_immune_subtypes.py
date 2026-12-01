@@ -10,7 +10,7 @@ Markers: canonical genes per subtype, filled to 5 (first 3 plotted) with the top
 Abundance: per donor x region unit with >= MIN_CELLS nuclei, subtype share of the Vascular population (Endothelial, Pericytes,
   VLMCs; as in script 08 and the manuscript text, fibroblasts excluded; the version with fibroblasts in the denominator is kept in
   tests_with_fibroblasts_in_denominator.csv) or of all lymphocytes; box plots (centre line =
-  median, box = 25th-75th percentiles, whiskers = most extreme units within 1.5 x IQR; Nature Neuroscience does not accept bar
+  median, box = 25th-75th percentiles, whiskers = most extreme units within 1.5 x IQR; the journal does not accept bar
   graphs, changed 2026-12-01), points = units. Test: CLR (pseudocount 0.5) PD vs control, Mann-Whitney U per region, BH within panel x region
   (the scheme of script 08). * q < 0.05.
 Outputs: results/57_ed6/{umap_<panel>,markers_<panel>,unit_props_<panel>,tests,rank_genes_<panel>}.csv,
@@ -200,7 +200,7 @@ def draw(key):
         for i, s in enumerate(ab):
             for ci, (c, dy) in enumerate([("Control", -0.19), ("PD", 0.19)]):
                 v = d.loc[d.Condition == c, f"prop__{s}"] * 100
-                # box plot (Nature Neuroscience: no bar graphs): median, IQR, whiskers 1.5 x IQR; all units as dots
+                # box plot (journal policy: no bar graphs): median, IQR, whiskers 1.5 x IQR; all units as dots
                 ax.boxplot([v.values], positions=[i + dy], widths=0.32, whis=1.5, showfliers=False, patch_artist=True,
                            vert=False, manage_ticks=False,
                            boxprops=dict(facecolor=CONDITION_COLORS[c], edgecolor=INK, linewidth=0.4),

@@ -1,5 +1,5 @@
 path	source	md5_source	md5_published	changes
-revision/README.md	revision/README.md	22427d1aa6c6e14f6fbc853cda50a2f5	22427d1aa6c6e14f6fbc853cda50a2f5	verbatim copy
+revision/README.md	revision/README.md	22427d1aa6c6e14f6fbc853cda50a2f5	a1b9f26162a0c6a7571521abc2703bc2	1 journal/manuscript-number mention(s) -> neutral wording (cited as preprint)
 revision/run_all.sh	revision/run_all.sh	09ec57e43ca355d0d4564f5eed371f07	09ec57e43ca355d0d4564f5eed371f07	verbatim copy
 revision/scripts/01_metadata_covariates.py	revision/scripts/01_metadata_covariates.py	e1713f67443d3d9cee0186ad2516ffeb	8d7d4f1e998e229322f5403343459b23	56 raw-ID literal(s) -> raw('code')
 revision/scripts/02_cell_module_scores.py	revision/scripts/02_cell_module_scores.py	27e2d7db203d58b3c105fbf853432cd4	27e2d7db203d58b3c105fbf853432cd4	verbatim copy
@@ -22,7 +22,7 @@ revision/scripts/08_composition_and_extras.py	revision/scripts/08_composition_an
 revision/scripts/09_upr_branch_hspa5.py	revision/scripts/09_upr_branch_hspa5.py	7e5a34d9602009e86b5d0fa1f98743b1	7e5a34d9602009e86b5d0fa1f98743b1	verbatim copy
 revision/scripts/09b_upr_dotplots.py	revision/scripts/09b_upr_dotplots.py	1f29860bfacefa649818771a1fbab4e0	1f29860bfacefa649818771a1fbab4e0	verbatim copy
 revision/scripts/10_report_figures.py	revision/scripts/10_report_figures.py	d978b78917bf4b89d9492157cd8e6879	d978b78917bf4b89d9492157cd8e6879	verbatim copy
-revision/scripts/11_build_report_html.py	revision/scripts/11_build_report_html.py	8cf675641caf4bf51d415109dab82ab9	8cf675641caf4bf51d415109dab82ab9	verbatim copy
+revision/scripts/11_build_report_html.py	revision/scripts/11_build_report_html.py	8cf675641caf4bf51d415109dab82ab9	3c513c445ec35ebad30e261e11e4d81e	1 journal/manuscript-number mention(s) -> neutral wording (cited as preprint)
 revision/scripts/12_covariates_explain_groups.py	revision/scripts/12_covariates_explain_groups.py	285be1c3c36e6e9713a54a3156615742	285be1c3c36e6e9713a54a3156615742	verbatim copy
 revision/scripts/13a_pd_vs_control_edger_variants.R	revision/scripts/13a_pd_vs_control_edger_variants.R	acd9b18ed9863820fa6aa726516bb6dd	acd9b18ed9863820fa6aa726516bb6dd	verbatim copy
 revision/scripts/13b_pd_vs_control_summary.py	revision/scripts/13b_pd_vs_control_summary.py	aabf5531f1666115753c757e2da46cd7	aabf5531f1666115753c757e2da46cd7	verbatim copy
@@ -30,13 +30,13 @@ revision/scripts/13c_mast_fast.R	revision/scripts/13c_mast_fast.R	02d1927816f5b6
 revision/scripts/13d_mast_variants.R	revision/scripts/13d_mast_variants.R	c589ab8930bef0ecc759d889977a8d9a	c589ab8930bef0ecc759d889977a8d9a	verbatim copy
 revision/scripts/13e_fate_original_degs_mast.py	revision/scripts/13e_fate_original_degs_mast.py	a949d26cd050084b259fbcdcd3ded9b1	a949d26cd050084b259fbcdcd3ded9b1	verbatim copy
 revision/scripts/14_fullard_projection_robustness.py	revision/scripts/14_fullard_projection_robustness.py	d5f69cb725e48ff58e5e1298cbf75d4c	d5f69cb725e48ff58e5e1298cbf75d4c	verbatim copy
-revision/scripts/15_build_deck.py	revision/scripts/15_build_deck.py	1735fc91ff6cb964496d4fac12f582f8	985bdbec05ef3982439f7acf43857a5b	1 raw ID(s) in comments/docstrings/text -> manuscript code
+revision/scripts/15_build_deck.py	revision/scripts/15_build_deck.py	1735fc91ff6cb964496d4fac12f582f8	806e8cd49d6fff9b76ff0606775eba59	1 raw ID(s) in comments/docstrings/text -> manuscript code; 1 journal/manuscript-number mention(s) -> neutral wording (cited as preprint)
 revision/scripts/16_module_consistency_and_reactive.py	revision/scripts/16_module_consistency_and_reactive.py	04b8ff21f2dd8c79fc5f82a45d887973	04b8ff21f2dd8c79fc5f82a45d887973	verbatim copy
 revision/scripts/16b_random_geneset_nulls.py	revision/scripts/16b_random_geneset_nulls.py	549d6e8b4189c99fcf8db8d7d00ce0fc	549d6e8b4189c99fcf8db8d7d00ce0fc	verbatim copy
 revision/scripts/16c_coupling_without_shared_genes.py	revision/scripts/16c_coupling_without_shared_genes.py	2b605c0cc3ef99857ec95d80a457d4d7	2b605c0cc3ef99857ec95d80a457d4d7	verbatim copy
 revision/scripts/17_reproducibility_scorecard.py	revision/scripts/17_reproducibility_scorecard.py	c55aefe1ea3999d0969ecf89e8058dbb	c55aefe1ea3999d0969ecf89e8058dbb	verbatim copy
-revision/scripts/18_build_response_panels_html.py	revision/scripts/18_build_response_panels_html.py	5fa2bba7a69c7765d3e38ce2737282a7	5fa2bba7a69c7765d3e38ce2737282a7	verbatim copy
-revision/scripts/18_response_panels_template.html	revision/scripts/18_response_panels_template.html	b8d943398ba073d550d43177e1a0c01d	b8d943398ba073d550d43177e1a0c01d	verbatim copy
+revision/scripts/18_build_response_panels_html.py	revision/scripts/18_build_response_panels_html.py	5fa2bba7a69c7765d3e38ce2737282a7	e0f17fdec442c96f197157918e9575d0	1 journal/manuscript-number mention(s) -> neutral wording (cited as preprint)
+revision/scripts/18_response_panels_template.html	revision/scripts/18_response_panels_template.html	b8d943398ba073d550d43177e1a0c01d	b0425e8e1d9e790d9fa8b90e4b5862ac	2 journal/manuscript-number mention(s) -> neutral wording (cited as preprint)
 revision/scripts/19_braak_columns.py	revision/scripts/19_braak_columns.py	ebe7c5c073c3736e2efd9c644e811f5c	ebe7c5c073c3736e2efd9c644e811f5c	verbatim copy
 revision/scripts/19b_xenium_sources_of_variation_v2.py	revision/scripts/19b_xenium_sources_of_variation_v2.py	6de596196ea059a62d8ae2d4aa9dfa37	6de596196ea059a62d8ae2d4aa9dfa37	verbatim copy
 revision/scripts/20_amyloid_thal.py	revision/scripts/20_amyloid_thal.py	8de011d61add722b6ef32585ddbb8416	4e1ac5004beecac4c38c0084452963a0	1 raw-ID literal(s) -> raw('code'); 1 raw ID(s) in comments/docstrings/text -> manuscript code
@@ -145,7 +145,7 @@ revision/scripts/53_fig4bef_figure.py	revision/scripts/53_fig4bef_figure.py	b973
 revision/scripts/54_fig6f_fullard_donor_heatmap.py	revision/scripts/54_fig6f_fullard_donor_heatmap.py	f2a48e6915cf5c92f0d0ec814da0d07a	f2a48e6915cf5c92f0d0ec814da0d07a	verbatim copy
 revision/scripts/55_response_fig1_metadata_assembly.py	revision/scripts/55_response_fig1_metadata_assembly.py	6959eea888b647927dd17fa932ba9c71	6959eea888b647927dd17fa932ba9c71	verbatim copy
 revision/scripts/56_ed3d_xenium_modules_pd_vs_control.py	revision/scripts/56_ed3d_xenium_modules_pd_vs_control.py	bb78fcd5e6feef995d820cefdd5c8aa3	bb78fcd5e6feef995d820cefdd5c8aa3	verbatim copy
-revision/scripts/57_ed6_vascular_immune_subtypes.py	revision/scripts/57_ed6_vascular_immune_subtypes.py	34580b464bb92483753cea55fa64705d	34580b464bb92483753cea55fa64705d	verbatim copy
+revision/scripts/57_ed6_vascular_immune_subtypes.py	revision/scripts/57_ed6_vascular_immune_subtypes.py	34580b464bb92483753cea55fa64705d	3bfeaff6e34b3080566114a908af6567	2 journal/manuscript-number mention(s) -> neutral wording (cited as preprint)
 revision/scripts/58_fig5abc_deg_glia_neurons.py	revision/scripts/58_fig5abc_deg_glia_neurons.py	6856fde55326057ac5cbf2fff9f622ca	6856fde55326057ac5cbf2fff9f622ca	verbatim copy
 revision/scripts/58a_prepare_mast_inputs_lymph_epcs.py	revision/scripts/58a_prepare_mast_inputs_lymph_epcs.py	0a71f32592623b4df15c7ada6b41a430	0a71f32592623b4df15c7ada6b41a430	verbatim copy
 revision/scripts/58c_go_dotplots_neurons.py	revision/scripts/58c_go_dotplots_neurons.py	1b7337fde42a49f6b4d51a14b9c6ef61	1b7337fde42a49f6b4d51a14b9c6ef61	verbatim copy
@@ -157,12 +157,12 @@ revision/scripts/61a_scenic_prepare.py	revision/scripts/61a_scenic_prepare.py	2a
 revision/scripts/61b_scenic_grn_ctx.py	revision/scripts/61b_scenic_grn_ctx.py	c3dd10dd288879c72a4f89ad4a88d219	c3dd10dd288879c72a4f89ad4a88d219	verbatim copy
 revision/scripts/61c_scenic_consensus_aucell.py	revision/scripts/61c_scenic_consensus_aucell.py	ecbf55fe4550cded7d421797fbe5311a	ecbf55fe4550cded7d421797fbe5311a	verbatim copy
 revision/scripts/61d_regulon_analysis.py	revision/scripts/61d_regulon_analysis.py	2c32aa28999359d61522e87aa71fe094	2c32aa28999359d61522e87aa71fe094	verbatim copy
-revision/scripts/62_extended_data_tables_revision.py	revision/scripts/62_extended_data_tables_revision.py	0edbbb905b8d47541f9508214e122658	148ec607c80c93e1f0b562eea05032e0	manual text patch; 1 raw-ID literal(s) -> raw('code')
+revision/scripts/62_extended_data_tables_revision.py	revision/scripts/62_extended_data_tables_revision.py	0edbbb905b8d47541f9508214e122658	2ce82e51398c4f7de6a0f5a585acba40	manual text patch; 1 raw-ID literal(s) -> raw('code'); 1 journal/manuscript-number mention(s) -> neutral wording (cited as preprint)
 revision/scripts/63_xenium_snrna_frequency_agreement.py	revision/scripts/63_xenium_snrna_frequency_agreement.py	e81146f3a6c1e9988fd018d5ae497efe	e81146f3a6c1e9988fd018d5ae497efe	verbatim copy
-revision/scripts/64_fig2d_3d_xenium_gm_composition.py	revision/scripts/64_fig2d_3d_xenium_gm_composition.py	c40767729e30a7ac4b0e9ee438c3924f	c40767729e30a7ac4b0e9ee438c3924f	verbatim copy
-revision/scripts/65_fig2a_3a_region_composition.py	revision/scripts/65_fig2a_3a_region_composition.py	58659eb70964ab32f306536fbb45e043	58659eb70964ab32f306536fbb45e043	verbatim copy
+revision/scripts/64_fig2d_3d_xenium_gm_composition.py	revision/scripts/64_fig2d_3d_xenium_gm_composition.py	c40767729e30a7ac4b0e9ee438c3924f	86ed4dbe3eb8f78fd995ebe5edee8e72	1 journal/manuscript-number mention(s) -> neutral wording (cited as preprint)
+revision/scripts/65_fig2a_3a_region_composition.py	revision/scripts/65_fig2a_3a_region_composition.py	58659eb70964ab32f306536fbb45e043	34f1f25bbe2e00b7c4f63741dd06ddc8	1 journal/manuscript-number mention(s) -> neutral wording (cited as preprint)
 revision/scripts/99_check_figure_pdfs.py	revision/scripts/99_check_figure_pdfs.py	0dae486452e5a53888dc4ed5ea445f9c	0dae486452e5a53888dc4ed5ea445f9c	verbatim copy
-revision/scripts/common.py	revision/scripts/common.py	44353643cc46619fad078cf13ca049ca	1e86c4f51357cccf2f0647332cd5bf43	ANON_DONOR_IDS literal -> loaded from private key; raw() added; manual text patch; manual text patch
+revision/scripts/common.py	revision/scripts/common.py	44353643cc46619fad078cf13ca049ca	cb5f1d3334521625136cb4c3fef0492c	ANON_DONOR_IDS literal -> loaded from private key; raw() added; manual text patch; manual text patch; 1 journal/manuscript-number mention(s) -> neutral wording (cited as preprint)
 revision/scripts/style.py	revision/scripts/style.py	a9cdf8c5fd4266d311932bfd76b340b2	a9cdf8c5fd4266d311932bfd76b340b2	verbatim copy
 revision/slurm/02_cell_module_scores.sbatch	revision/slurm/02_cell_module_scores.sbatch	c825f90fcd4541196b0d2d9516261f45	c825f90fcd4541196b0d2d9516261f45	verbatim copy
 revision/slurm/03_donor_classification_robustness.sbatch	revision/slurm/03_donor_classification_robustness.sbatch	421e651c2ae797763c5f16167a32576f	421e651c2ae797763c5f16167a32576f	verbatim copy
@@ -227,11 +227,11 @@ revision/env/mast_rev.yml	revision/env/mast_rev.yml	b69a8780e306e8d468b86cb72b75
 revision/env/rapids_singlecell.yml	revision/env/rapids_singlecell.yml	e8914eb146111ec02de0dd9c2b947324	e8914eb146111ec02de0dd9c2b947324	verbatim copy
 revision/reports/01-04_metadata_and_classification_report.md	revision/reports/01-04_metadata_and_classification_report.md	88d3d64af8d48069c7c5ddaf7a396236	88d3d64af8d48069c7c5ddaf7a396236	verbatim copy
 revision/reports/61_regulons.md	revision/reports/61_regulons.md	cf8716c79b1a5afde845af295580cc45	cf8716c79b1a5afde845af295580cc45	verbatim copy
-revision/reports/CHANGELOG.md	revision/reports/CHANGELOG.md	ed0b0e48b5af6385e2df4cbbc0d83d28	c6f046ab05acd01ee2e9c9f972d39602	29 raw ID(s) in text -> manuscript code
-revision/reports/FIGURE_LEGENDS.md	revision/reports/FIGURE_LEGENDS.md	930c32fb356d51ef312015f7201150cd	930c32fb356d51ef312015f7201150cd	verbatim copy
+revision/reports/CHANGELOG.md	revision/reports/CHANGELOG.md	ed0b0e48b5af6385e2df4cbbc0d83d28	a4bd076dc6e3ff6b0935a1105282efbe	29 raw ID(s) in text -> manuscript code; 2 journal/manuscript-number mention(s) -> neutral wording (cited as preprint)
+revision/reports/FIGURE_LEGENDS.md	revision/reports/FIGURE_LEGENDS.md	930c32fb356d51ef312015f7201150cd	faa35f0a5b862d87d0ef9d4a682b45e0	1 journal/manuscript-number mention(s) -> neutral wording (cited as preprint)
 revision/reports/R1.11_bican_addition.md	revision/reports/R1.11_bican_addition.md	ede9adc6658054a37869558f0e5dbcc8	ede9adc6658054a37869558f0e5dbcc8	verbatim copy
 revision/reports/R1.8_frequency_agreement_update.md	revision/reports/R1.8_frequency_agreement_update.md	5a2ed4811468e618eef46fedc3ea89e8	5a2ed4811468e618eef46fedc3ea89e8	verbatim copy
-revision/reports/REVISION_REPORT.md	revision/reports/REVISION_REPORT.md	bc7cfbe8e511a4f2c1140226040a85a8	bc7cfbe8e511a4f2c1140226040a85a8	verbatim copy
+revision/reports/REVISION_REPORT.md	revision/reports/REVISION_REPORT.md	bc7cfbe8e511a4f2c1140226040a85a8	03dc5f743fc8e73fdd0a9fd026c4125a	1 journal/manuscript-number mention(s) -> neutral wording (cited as preprint)
 revision/reports/braak_composition_text_corrections.md	revision/reports/braak_composition_text_corrections.md	9d35fc7466a8203880a8471db0511232	9d35fc7466a8203880a8471db0511232	verbatim copy
 revision/reports/oligo_counts_audit.md	revision/reports/oligo_counts_audit.md	4661677a50e1d862460ff5f22c80870f	d7bf0bc14b59ff3a9fe8378c822952d5	4 raw ID(s) in text -> manuscript code
 revision/reports/color_maps/manuscript_color_maps.json	revision/reports/color_maps/manuscript_color_maps.json	b1c927a8c3a7c5a2b1e3619ff85ca0e0	b1c927a8c3a7c5a2b1e3619ff85ca0e0	verbatim copy
@@ -311,11 +311,12 @@ sc_exploration/juanma_original_code/notebooks/Microglia_Parkinson.ipynb	sc_explo
 sc_exploration/juanma_original_code/notebooks/QC_full_pipeline.ipynb	sc_exploration/juanma_original_code/notebooks/QC_full_pipeline.ipynb	8909e80abe7844a5a4c6d5f4542b2625	92e3d1dde7c5389d285545158bacc36e	verbatim copy
 ngs_exploration/0_download_gse68719.ipynb	ngs_exploration/0_download_gse68719.ipynb	25313f1f6c3e374e919bd5587a4eaeaa	25313f1f6c3e374e919bd5587a4eaeaa	verbatim copy
 ngs_exploration/1_signature_scoring.ipynb	ngs_exploration/1_signature_scoring.ipynb	2bd92afc58bd4cd1d137884c5a5e21d9	2bd92afc58bd4cd1d137884c5a5e21d9	verbatim copy
-docs/PROJECT_MAP_2026-10-16.md	README.md	e32c132879aeb139e71112ed63a53c6e	e32c132879aeb139e71112ed63a53c6e	verbatim copy
+docs/PROJECT_MAP_2026-10-16.md	README.md	e32c132879aeb139e71112ed63a53c6e	cedeed38de96bedea0433ba3790e2849	1 journal/manuscript-number mention(s) -> neutral wording (cited as preprint)
 docs/revision_action_plan_2026-10-13.md	revision_action_plan.md	98964532461d9374c54e042fa8233a01	35bfc8808dee7701acdf8ec9fe0f41f5	27 raw ID(s) in text -> manuscript code
 envs/gloscope.yaml	gloscope.yaml	64b0f45dec826d8b170d5ca6141c10ab	64b0f45dec826d8b170d5ca6141c10ab	verbatim copy
 .gitignore	/ictstr01/home/icb/sergio.salas/notebooks/pd_repos_integration/_docs/sc/.gitignore	a5a8f6de5fe098bbeb672f92ea90820c	a5a8f6de5fe098bbeb672f92ea90820c	verbatim copy
-README.md	/ictstr01/home/icb/sergio.salas/notebooks/pd_repos_integration/_docs/sc/README.md	431e88ea8fb23f38c0b81e9b8cd33387	431e88ea8fb23f38c0b81e9b8cd33387	verbatim copy
+LICENSE	/ictstr01/home/icb/sergio.salas/notebooks/pd_repos_integration/_docs/sc/LICENSE	6ecefd833d892ce579d58aea7aa32d38	6ecefd833d892ce579d58aea7aa32d38	verbatim copy
+README.md	/ictstr01/home/icb/sergio.salas/notebooks/pd_repos_integration/_docs/sc/README.md	0cbad12b0e40a372310c9cb275fa58e0	0cbad12b0e40a372310c9cb275fa58e0	verbatim copy
 config/donor_codes.example.tsv	/ictstr01/home/icb/sergio.salas/notebooks/pd_repos_integration/_docs/sc/config/donor_codes.example.tsv	3e0b1152f8626b27d12772e47c8a08ac	3e0b1152f8626b27d12772e47c8a08ac	verbatim copy
 docs/DATA_AND_PATHS.md	/ictstr01/home/icb/sergio.salas/notebooks/pd_repos_integration/_docs/sc/docs/DATA_AND_PATHS.md	e4bb2e7d23085f2e36e9c47f4f5faf87	e4bb2e7d23085f2e36e9c47f4f5faf87	verbatim copy
 docs/DONOR_IDS.md	/ictstr01/home/icb/sergio.salas/notebooks/pd_repos_integration/_docs/sc/docs/DONOR_IDS.md	81ff247f961319419755470af369c9f0	81ff247f961319419755470af369c9f0	verbatim copy
@@ -334,6 +335,6 @@ revision/scratch/README.md	/ictstr01/home/icb/sergio.salas/notebooks/pd_repos_in
 sc_exploration/README.md	/ictstr01/home/icb/sergio.salas/notebooks/pd_repos_integration/_docs/sc/sc_exploration/README.md	cfe4c497f004d4f425c3cd94358dbded	cfe4c497f004d4f425c3cd94358dbded	verbatim copy
 sc_exploration/prior_tests/README.md	/ictstr01/home/icb/sergio.salas/notebooks/pd_repos_integration/_docs/sc/sc_exploration/prior_tests/README.md	c8df92ad5758475e4b251469350f9e1a	c8df92ad5758475e4b251469350f9e1a	verbatim copy
 tools/relocate_paths.sh	/ictstr01/home/icb/sergio.salas/notebooks/pd_repos_integration/_docs/sc/tools/relocate_paths.sh	3dd8caa90bc93f24141b20386d5074e1	3dd8caa90bc93f24141b20386d5074e1	verbatim copy
-tools/sync_to_repos.py	/ictstr01/home/icb/sergio.salas/notebooks/pd_repos_integration/_tools/sync_to_repos.py	fa9a175c363d2aa93241baf617918c1e	fa9a175c363d2aa93241baf617918c1e	verbatim copy
+tools/sync_to_repos.py	/ictstr01/home/icb/sergio.salas/notebooks/pd_repos_integration/_tools/sync_to_repos.py	d6e249576cbb9e0c756747467ab54417	d6e249576cbb9e0c756747467ab54417	verbatim copy
 tools/verify_equivalence.py	/ictstr01/home/icb/sergio.salas/notebooks/pd_repos_integration/_tools/verify_equivalence.py	bb3195e8512ad4f44ebbb08bb7611d1d	bb3195e8512ad4f44ebbb08bb7611d1d	verbatim copy
 tools/build_catalogue.py	/ictstr01/home/icb/sergio.salas/notebooks/pd_repos_integration/_tools/build_catalogue.py	bd16eb84035e387334ded4a3c45ce03f	bd16eb84035e387334ded4a3c45ce03f	verbatim copy
