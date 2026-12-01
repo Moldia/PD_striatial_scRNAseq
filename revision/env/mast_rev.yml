@@ -1,0 +1,14 @@
+name: mast_rev
+channels: [conda-forge, bioconda]
+dependencies:
+  - r-base=4.3
+  - bioconductor-mast
+  - bioconductor-singlecellexperiment
+  - bioconductor-edger
+  - bioconductor-deseq2
+  - bioconductor-zellkonverter
+  - bioconductor-biocparallel
+  - r-lme4
+  - r-data.table
+  - r-arrow
+  - r-matrix
