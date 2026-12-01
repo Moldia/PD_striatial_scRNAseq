@@ -13,11 +13,12 @@ def load(path, name):
 # 1. common.py: every public attribute equal to the original (except the new loader helpers)
 o = load(PROJ / "revision/scripts/common.py", "common_orig")
 for repo in ["PD_striatial_scRNAseq", "PD_striatal_xenium"]:
-    n = load(W / repo / "revision/scripts/common.py", f"common_{repo}")
+    n = load(W / repo / ("analysis/_shared/common.py" if repo.endswith("RNAseq") else "notebooks/_shared/common.py"), f"common_{repo}")
     for k in dir(o):
         if k.startswith("__"): continue
         vo, vn = getattr(o, k), getattr(n, k, "MISSING")
         if callable(vo) and not isinstance(vo, type): continue
+        if k in ("REV", "RESULTS", "FIGURES", "CELL_SCORES"): continue   # repository root in the published layout (by design)
         same = (vo == vn) if not hasattr(vo, "equals") else vo.equals(vn)
         if not (same is True or (hasattr(same, "all") and same.all())):
             print("DIFF common", repo, k); bad += 1

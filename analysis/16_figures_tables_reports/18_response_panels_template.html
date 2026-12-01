@@ -1,0 +1,141 @@
+<title>PD striatum glia: Response Panels</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@600;700&display=swap">
+<style>
+/* Layout: sticky comment index on the left, panels flowing in reviewer order on the right; paper palette from the manuscript (UPR green, Reactive magenta). */
+:root{
+  --bg:#f7f8f6; --surface:#ffffff; --ink:#1d2421; --muted:#5b6762; --line:#dde3df;
+  --upr:#2f7f5d; --reactive:#9a4590; --pd:#b9871a; --pending:#b5532f;
+  --chip-done:#e2f1ea; --chip-partial:#f7eed9; --chip-pending:#f8e3db; --chip-text:#eceff2;
+  --code-bg:#eff3f1;
+  --ok:#1f8a4c; --ok-bg:#e1f3e8; --warn:#a86b00; --warn-bg:#fdf0d2; --bad:#c0392b; --bad-bg:#fbe1dd;
+  --display:"IBM Plex Sans Condensed","Arial Narrow",system-ui,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#111614; --surface:#18201d; --ink:#e3e9e6; --muted:#9aa8a2; --line:#2a3531;
+  --upr:#6cc49c; --reactive:#d58ccb; --pd:#e4b75a; --pending:#e8906d;
+  --chip-done:#1f3a2e; --chip-partial:#3b321c; --chip-pending:#3e251c; --chip-text:#252d2a;
+  --code-bg:#1f2926; color-scheme:dark;
+  --ok:#5fd08f; --ok-bg:#183626; --warn:#f0b544; --warn-bg:#3a2e14; --bad:#f07a6c; --bad-bg:#3d1e1a;
+}}
+:root[data-theme="dark"]{
+  --bg:#111614; --surface:#18201d; --ink:#e3e9e6; --muted:#9aa8a2; --line:#2a3531;
+  --upr:#6cc49c; --reactive:#d58ccb; --pd:#e4b75a; --pending:#e8906d;
+  --chip-done:#1f3a2e; --chip-partial:#3b321c; --chip-pending:#3e251c; --chip-text:#252d2a;
+  --code-bg:#1f2926; color-scheme:dark;
+  --ok:#5fd08f; --ok-bg:#183626; --warn:#f0b544; --warn-bg:#3a2e14; --bad:#f07a6c; --bad-bg:#3d1e1a;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:15px/1.55 var(--body)}
+a{color:var(--upr)}
+.wrap{max-width:1500px;margin:0 auto;padding-inline:16px;padding-block:24px 64px;display:grid;grid-template-columns:minmax(0,1fr);gap:32px}
+@media (min-width:1050px){.wrap{grid-template-columns:300px minmax(0,1fr);padding-inline:28px}}
+header.top{grid-column:1/-1;display:flex;flex-direction:column;gap:6px;border-bottom:2px solid var(--ink);padding-bottom:16px}
+header.top .eyebrow{font:500 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{font:700 clamp(28px,4vw,40px)/1.05 var(--display);margin:0;text-wrap:balance}
+header.top p{margin:0;max-width:75ch;color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+nav{min-width:0}
+@media (min-width:1050px){nav{position:sticky;top:env(safe-area-inset-top,0px);align-self:start;max-height:100vh;overflow-y:auto;padding-block:8px}}
+nav .navrev{font:700 14px/1 var(--display);text-transform:uppercase;letter-spacing:.06em;margin:18px 0 6px}
+nav .navrev a{color:var(--ink);text-decoration:none}
+nav ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+nav li a{display:block;padding:4px 8px;border-radius:4px;color:var(--ink);text-decoration:none;font-size:13px;line-height:1.35}
+nav li a:hover,nav li a:focus-visible{background:var(--code-bg)}
+nav .lab{font:500 11px var(--mono);color:var(--muted)}
+nav .cnt{font:500 11px var(--mono);background:var(--upr);color:var(--surface);border-radius:8px;padding:0 6px;margin-left:2px}
+main{min-width:0;display:flex;flex-direction:column;gap:40px}
+.rev{display:flex;flex-direction:column;gap:18px}
+.rev h2{font:700 26px/1 var(--display);margin:0;padding-bottom:8px;border-bottom:1px solid var(--line)}
+article.c{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:18px 20px;display:flex;flex-direction:column;gap:10px;min-width:0;scroll-margin-top:12px}
+article.c header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+article.c .lab{font:500 12px var(--mono);letter-spacing:.04em;color:var(--muted)}
+.status{font:600 11px/1 var(--body);letter-spacing:.04em;text-transform:uppercase;padding:5px 8px;border-radius:3px;background:var(--chip-text);color:var(--muted)}
+.st-done .status{background:var(--chip-done);color:var(--upr)}
+.st-partial .status{background:var(--chip-partial);color:var(--pd)}
+.st-pending .status{background:var(--chip-pending);color:var(--pending)}
+h3{font:600 19px/1.25 var(--body);margin:0;text-wrap:balance}
+dl{margin:0;display:grid;grid-template-columns:120px minmax(0,1fr);gap:10px 16px;max-width:115ch}
+dd p{margin:0 0 6px}dd p:last-child{margin-bottom:0}dd ul{margin:2px 0 6px;padding-left:18px}dd li{margin:1px 0}
+dd.found{border-left:3px solid var(--upr);padding-left:10px}
+dt{font:500 12px/1.6 var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+dd{margin:0}
+@media (max-width:560px){dl{grid-template-columns:minmax(0,1fr)}dd{margin-bottom:6px}}
+.refs{margin:0;font-size:13px;color:var(--muted)}
+.figs{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;margin-top:6px}
+figure{margin:0;border-top:1px dashed var(--line);padding-top:14px;display:flex;flex-direction:column;gap:8px;min-width:0;scroll-margin-top:12px}
+.rf{font:700 13px/1 var(--display);letter-spacing:.05em;text-transform:uppercase;color:var(--upr)}
+.zoom{all:unset;cursor:zoom-in;display:block;background:#fff;border:1px solid var(--line);border-radius:4px;padding:8px;max-width:100%}
+.zoom:focus-visible{outline:2px solid var(--upr);outline-offset:2px}
+.zoom img{display:block;max-width:100%;max-height:640px;width:auto;height:auto;margin:0 auto}
+figcaption{font-size:14px;max-width:110ch}
+.note{margin:0;font-size:12px;color:var(--pending)}
+.missing{padding:24px;border:1px dashed var(--pending);color:var(--pending);border-radius:4px}
+.paths{display:flex;flex-direction:column;gap:4px}
+.path{display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:8px;align-items:center;font-size:12px}
+.plabel{font:500 11px var(--mono);color:var(--muted);text-transform:uppercase}
+.path code{font:12px/1.4 var(--mono);background:var(--code-bg);padding:3px 6px;border-radius:3px;overflow-x:auto;white-space:nowrap;min-width:0;user-select:all}
+.copy{font:500 11px var(--body);border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:3px;padding:3px 8px;cursor:pointer}
+.copy:hover,.copy:focus-visible{border-color:var(--upr);color:var(--upr)}
+dialog{border:0;padding:0;background:transparent;max-width:96vw;max-height:94vh}
+dialog::backdrop{background:rgba(10,14,12,.82)}
+dialog img{display:block;max-width:96vw;max-height:90vh;background:#fff;border-radius:4px}
+dialog button{position:absolute;top:8px;right:8px;font:600 13px var(--body);background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:6px 10px;cursor:pointer}
+@media (prefers-reduced-motion:no-preference){nav li a{transition:background .15s}}
+
+/* Traffic-light completeness: green = answered with figure and all points, amber = partly, red = not answered. */
+.st-green{border-left:6px solid var(--ok)}.st-amber{border-left:6px solid var(--warn)}.st-red{border-left:6px solid var(--bad)}
+.st-green .status{background:var(--ok-bg);color:var(--ok)}.st-amber .status{background:var(--warn-bg);color:var(--warn)}.st-red .status{background:var(--bad-bg);color:var(--bad)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:1px;flex:none}
+.dot.green{background:var(--ok)}.dot.amber{background:var(--warn)}.dot.red{background:var(--bad)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.src{font:500 11px/1 var(--mono);padding:5px 7px;border-radius:3px;border:1px solid var(--line);color:var(--muted)}
+.src.claude{border-style:dashed}
+.todo{border-radius:4px;padding:8px 12px;font-size:14px}
+.todo b{font:600 11px var(--body);text-transform:uppercase;letter-spacing:.05em;display:block;margin-bottom:2px}
+.todo ul{margin:0;padding-left:18px}
+.todo.miss{background:var(--bad-bg)}.todo.miss b{color:var(--bad)}
+.todo.clean{background:var(--code-bg)}.todo.clean b{color:var(--muted)}
+.summary{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.summary button{font:600 13px var(--body);display:flex;align-items:center;gap:4px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:20px;padding:6px 12px;cursor:pointer}
+.summary button[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.summary .n{font:600 15px var(--mono)}
+.indoc{font:500 11px var(--mono);color:var(--muted)}.indoc.no{color:var(--bad)}
+.hide{display:none!important}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <span class="eyebrow">PD striatum glia · Point-by-point response</span>
+    <h1>Response panels by reviewer comment</h1>
+    <p>Status of every reviewer comment against the answers currently in the PBP tab of the Google Doc (read {{DATE}}), with the panels used in each answer. <b>Green</b>: a full answer covering every point, with its figure where the point needs one. <b>Amber</b>: answered, but something listed under “Still missing” is open. <b>Red</b>: no answer yet. The grey chip says whether the answer is already plain text in the doc (written by you or accepted) or still a suggestion from Claude awaiting your accept. Paths are under <code>{{ROOT}}</code>; click a panel to enlarge it.</p>
+    {{LEGEND}}
+  </header>
+  <nav aria-label="Reviewer comments">{{NAV}}</nav>
+  <main>{{BODY}}</main>
+</div>
+<dialog id="lb"><button type="button" id="lbclose">Close</button><img id="lbimg" alt=""></dialog>
+<script>
+(function(){
+  var lb=document.getElementById('lb'), im=document.getElementById('lbimg');
+  document.querySelectorAll('.zoom').forEach(function(b){b.addEventListener('click',function(){
+    var i=b.querySelector('img'); im.src=i.src; im.alt=i.alt; if(lb.showModal) lb.showModal();});});
+  document.getElementById('lbclose').addEventListener('click',function(){lb.close();});
+  lb.addEventListener('click',function(e){if(e.target===lb) lb.close();});
+  document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+    var t=b.getAttribute('data-copy'), done=function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy';},1400);};
+    var sel=function(){var r=document.createRange();r.selectNodeContents(b.previousElementSibling);var s=getSelection();s.removeAllRanges();s.addRange(r);};
+    try{navigator.clipboard.writeText(t).then(done,sel);}catch(e){sel();}
+  });});
+  var fb=document.querySelectorAll('.summary button');
+  fb.forEach(function(b){b.addEventListener('click',function(){
+    var on=b.getAttribute('aria-pressed')!=='true', k=b.getAttribute('data-f');
+    fb.forEach(function(x){x.setAttribute('aria-pressed','false');}); if(on) b.setAttribute('aria-pressed','true');
+    document.querySelectorAll('article.c, nav li').forEach(function(a){
+      a.classList.toggle('hide', on && k!=='all' && a.getAttribute('data-s')!==k);});
+  });});
+})();
+</script>

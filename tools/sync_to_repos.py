@@ -33,8 +33,12 @@ from pathlib import Path
 PROJ = Path("/ictstr01/home/icb/sergio.salas/notebooks/pd_striatum")
 WORK = Path("/ictstr01/home/icb/sergio.salas/notebooks/pd_repos_integration")
 KEY_TSV = WORK / "_private" / "donor_codes.tsv"
-SC_REPO = WORK / "PD_striatial_scRNAseq"
-XE_REPO = WORK / "PD_striatal_xenium"
+# Output: a staging folder in the mirror (project) layout; restructure.py then places the files in the
+# analysis-oriented layout of the repositories.
+import os as _os
+STAGE = Path(_os.environ.get("PD_SYNC_STAGE", WORK / "_stage"))
+SC_REPO = STAGE / "PD_striatial_scRNAseq"
+XE_REPO = STAGE / "PD_striatal_xenium"
 XEN_LOCAL = PROJ / "st_exploration" / "PD_striatal_xenium"   # local working copy of the Xenium repo
 
 CODE_EXT = {".py", ".R", ".sh", ".sbatch", ".html"}
@@ -113,8 +117,13 @@ import os as _os
 # The key brain-bank ID -> manuscript code is not part of the public repository (docs/DONOR_IDS.md).
 # Default location: <PROJECT>/config/donor_codes.tsv (columns raw_id, code); override with PD_DONOR_CODES.
 DONOR_CODES_TSV = Path(_os.environ.get("PD_DONOR_CODES", PROJECT / "config" / "donor_codes.tsv"))
-with open(DONOR_CODES_TSV) as _f:
-    _KEY_ROWS = list(_csv.DictReader(_f, delimiter="\\t"))
+if DONOR_CODES_TSV.exists():
+    with open(DONOR_CODES_TSV) as _f:
+        _KEY_ROWS = list(_csv.DictReader(_f, delimiter="\\t"))
+else:   # steps that label donors (anon/raw) raise KeyError; all other steps run
+    import warnings as _w
+    _w.warn(f"donor-code key not found ({DONOR_CODES_TSV}); donor labels unavailable (docs/DONOR_IDS.md)")
+    _KEY_ROWS = []
 ANON_DONOR_IDS = {r["raw_id"]: r["code"] for r in _KEY_ROWS if not r["code"].startswith("X")}  # X* = donors outside the study
 _RAW_BY_CODE = {r["code"]: r["raw_id"] for r in _KEY_ROWS}
 
@@ -297,8 +306,8 @@ def plan():
                    "63_xenium_snrna_frequency_agreement.py", "60_export_color_maps.py"]
     for f in xen_scripts:
         add(R / "scripts" / f, "xe", f"revision/scripts/{f}")
-    for f in ["run_py.sbatch", "44_xenium_neurons_array.sbatch", "63_xenium_snrna_frequency_agreement.sbatch",
-              "63a_lt_fullard_astro.sbatch", "63b_lt_menon.sbatch", "63c_lt_downstream.sbatch"]:
+    # (63a-c drive the snRNA-seq label-transfer chain; they stay in the snRNA-seq repository only)
+    for f in ["run_py.sbatch", "44_xenium_neurons_array.sbatch", "63_xenium_snrna_frequency_agreement.sbatch"]:
         add(R / "slurm" / f, "xe", f"revision/slurm/{f}")
     for f in ["6_xenium_panel_sufficiency_run.py", "6_xenium_panel_sufficiency.sbatch"]:
         add(S / f, "xe", f"revision/sc_exploration_panel_checks/{f}")
@@ -336,6 +345,19 @@ def post_sync():
         jr.write_text(first + "\n\n" + JUANMA_NOTE + rest)
 
 
+# The work is cited as the preprint (Research Square, doi:10.21203/rs.3.rs-9520754/v1) (decision 2026-12-01):
+# mentions of the journal submission in published code/text are made neutral.
+JOURNAL_SUBS = [tuple(x) for x in json.load(open(KEY_TSV.parent / "journal_subs.json"))]   # (old, new) pairs, private
+
+
+def journal_neutral(text):
+    n = 0
+    for a, b in JOURNAL_SUBS:
+        n += text.count(a)
+        text = text.replace(a, b)
+    return text, n
+
+
 # ----------------------------------------------------------------------------------------------- run
 def main(dry=False):
     repos = {"sc": SC_REPO, "xe": XE_REPO}
@@ -366,6 +388,13 @@ def main(dry=False):
             data = text.encode()
         else:
             data = src.read_bytes()
+        if ext in CODE_EXT | TEXT_EXT and not (kw.get("doc") and "_tools" in str(src)):
+            t2, nj = journal_neutral(data.decode())
+            if nj:
+                data = t2.encode()
+                if ext == ".py":
+                    compile(t2, rel, "exec")
+                notes = list(notes) + [f"{nj} journal/manuscript-number mention(s) -> neutral wording (cited as preprint)"]
         if not dry:
             dst.parent.mkdir(parents=True, exist_ok=True)
             dst.write_bytes(data)
@@ -389,8 +418,7 @@ def main(dry=False):
             w.writerows(rs)
     print({k: len(v) for k, v in rows.items()}, "files;",
           {k: sum(r['changes'] != 'verbatim copy' for r in v) for k, v in rows.items()}, "changed")
-    if not dry:
-        post_sync()
+    # post_sync (README note, .gitignore) is applied by restructure.py on the real repositories
     for p in problems:
         print("PROBLEM:", p)
     return 1 if problems else 0

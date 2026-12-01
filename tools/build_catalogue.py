@@ -1,72 +1,119 @@
-"""Build docs/ANALYSIS_CATALOGUE.md (snRNA-seq repo) and revision/README_spatial_catalogue (Xenium repo)
-from the script inventory (_inventory/B_revision_scripts.csv). Raw donor IDs are replaced by codes."""
+"""Build the analysis documentation of the repositories from the script inventory and the final layout:
+  snRNA-seq repo: docs/ANALYSIS_CATALOGUE.md, analysis/README.md (index of every file), analysis/<folder>/README.md
+  Xenium repo:    docs/SPATIAL_SCRIPTS_CATALOGUE.md
+Inputs: _inventory/B_revision_scripts.csv (one row per numbered script), the layout maps written by restructure.py,
+docs/FIGURE_TO_CODE.md (panels per file). Raw donor IDs are replaced by manuscript codes."""
 import csv
+import json
 import re
+import sys
+from collections import defaultdict
 from pathlib import Path
 
 import pandas as pd
 
 W = Path("/ictstr01/home/icb/sergio.salas/notebooks/pd_repos_integration")
-PROJ = Path("/ictstr01/home/icb/sergio.salas/notebooks/pd_striatum")
+SC, XE = W / "PD_striatial_scRNAseq", W / "PD_striatal_xenium"
+sys.path.insert(0, str(W / "_tools"))
+from restructure import SC_TOPICS  # noqa: E402
+
 KEY = {r["raw_id"]: r["code"] for r in csv.DictReader(open(W / "_private/donor_codes.tsv"), delimiter="\t")}
 ID_RE = re.compile(r"(?<![A-Za-z0-9.#/])(" + "|".join(sorted(KEY, key=len, reverse=True)) + r")(?![0-9.])")
 anon = lambda s: ID_RE.sub(lambda m: KEY[m.group(1)], str(s))
+def cell(s):
+    s = anon(s).replace("|", "/").replace("\n", " ")
+    for a, b in [("../sc_exploration/results/", "results/"), ("revision/scratch/", "scratch/"), ("sc_exploration/", ""),
+                 ("revision/", "")]:
+        s = s.replace(a, b)
+    return s
 
+layout = json.load(open(W / "_stage/layout_map_sc.json"))          # old mirror path -> new path
+new_of = {Path(o).name: n for o, n in layout.items() if n}
+
+# ---- panels per file, from the figure map (column 3 = code)
+panels = defaultdict(list)
+f2c = (SC / "docs/FIGURE_TO_CODE.md").read_text()
+section = ""
+for line in f2c.splitlines():
+    if line.startswith("## "):
+        section = line[3:]
+    if not line.startswith("| ") or line.startswith("| Panel") or line.startswith("|---"):
+        continue
+    parts = [p.strip() for p in line.strip("|").split("|")]
+    if len(parts) < 3:
+        continue
+    pan = parts[0] if not section.startswith("Response") else f"{parts[0]} {parts[1]}".strip()
+    for name in set(re.findall(r"([\w&-]+\.(?:py|R|ipynb))", " ".join(parts[1:4]))):
+        if pan not in panels[name]:
+            panels[name].append(pan)
+
+
+def fmt_panels(name):
+    p = panels.get(name, [])
+    return ", ".join(p[:12]) + (" …" if len(p) > 12 else "") if p else "—"
+
+
+# ---- numbered scripts (inventory)
 d = pd.read_csv(W / "_inventory/B_revision_scripts.csv").fillna("")
 d = d[d.location == "scripts"].copy()
-d = d[d.script.isin(set(present0 := [p.name for p in (W / "PD_striatial_scRNAseq/revision/scripts").glob("*")]))].copy()
-present = sorted(p.name for p in (W / "PD_striatial_scRNAseq/revision/scripts").glob("*") if p.suffix in {".py", ".R", ".html"})
-missing = [p for p in present if p not in set(d.script)]
-for p in missing:   # scripts added after the inventory was made
-    doc = (PROJ / "revision/scripts" / p).read_text().split('"""')
-    purpose = doc[1].strip().splitlines()[0] if len(doc) > 1 else "?"
-    d.loc[len(d)] = dict(script=p, location="scripts", step=p.split("_")[0], purpose=purpose, modality="?",
-                         main_inputs="?", outputs="?", upstream_scripts="?", slurm_env="?", final_panels="?",
-                         status="infrastructure" if p.startswith(("66", "67")) else "?", notes="added after inventory")
+present = {Path(n).name: n for n in layout.values() if n and n.startswith("analysis/")}
+d = d[d.script.isin(present)].copy()
+for name in sorted(set(present) - set(d.script)):
+    if Path(name).suffix in (".py", ".R", ".html") and re.match(r"^\d", name):
+        src = (SC / present[name]).read_text()
+        doc = src.split('"""')
+        d.loc[len(d)] = dict(script=name, location="scripts", step=name.split("_")[0], purpose=(doc[1].strip().splitlines() or ["?"])[0] if len(doc) > 1 else "?",
+                             modality="?", main_inputs="?", outputs="?", upstream_scripts="?", slurm_env="?", final_panels="?", status="?", notes="")
+d["folder"] = d.script.map(lambda s: present[s].split("/")[1])
 
-THEMES = [  # (title, why it exists, regex on script name)
-    ("Shared code", "Paths, metadata loader, donor codes, palettes and figure style used by every step.", r"^(common|style)\.py"),
-    ("A. Donor metadata and cohort", "Reviewer requests for complete donor metadata, covariates and the cohort table (R1.1–1.4, R1.10, R3).",
-     r"^(01_|33c_|35a_th|55_|36_pmi)"),
-    ("B. Program scores and donor × region classification", "Re-derivation of the UPR-high / Reactive donor groups per donor × region with 11 classification schemes and a consensus (R1.8, R1.13, R3).",
-     r"^(02_|02b_|03|04_|30_classification|47_classification|12_)"),
-    ("C. Differential expression (MAST with donor random effect; edgeR pseudobulk)", "Replaces the original cell-level Wilcoxon DE; donor-aware models (R1.9, R3).",
-     r"^(05|13|28_fig4|34_fig2|58|32d|32e|38b)"),
-    ("D. Composition, subtype abundance and regions", "CLR composition with BH correction, caudate vs putamen, batch vs donor checks (R3, R1.8).",
-     r"^(08_|28_batch|34[a-f]_|65_|64_)"),
-    ("E. Program biology (UPR branches, KEGG PD, alternative reactivity sets, regulons)", "Follow-ups on what the programs are (R2.2, R1.11).",
-     r"^(09|43|35a_reactivity|35b_score|35c_alt|35d_alt|61)"),
-    ("F. Neuropathology: Lewy body Braak, amyloid, TH, nigral pathology, genetics, sex", "Co-pathology and clinical correlates (R1.3, R1.4, R1.10, R2 minor).",
-     r"^(19_|24|20|22|23|35a_th|35b_th|35c_nig|35d_th|35e|39|42_|32_sex|46)"),
-    ("G. External cohorts and multi-region atlas", "Replication of the programs in public PD datasets and the Fullard/Prashant multi-region atlas (R1.12, R2.4).",
-     r"^(06|14_|16|17_|29_copath|29e|29f|29g|30[a-g]_menon|30d_compare|31_menon|33_menon|37_|40|52_fig6|54_)"),
-    ("H. Astrocyte–microglia coupling and cell communication", "Correspondence of astrocyte and microglia states; corrected LIANA analysis (R1.16).",
-     r"^(30a_state|30b_astro|30c_corr|31[a-c]_|36[a-d]_)"),
-    ("I. Annotation quality, Xenium panel sufficiency and snRNA-seq vs Xenium agreement", "Cluster stability, reference benchmarks, label transfer to Xenium (R1.6, R1.8, R1.11).",
-     r"^(26|29[a-d]_|59|63_)"),
-    ("J. Xenium spatial analyses", "Spatial donor groups, sources of variation, vascular proximity, neurons, domains (R1.7, R1.8, R1.10).",
-     r"^(19b|21_|27|32a|32b|32c|44|45_|48_|49|50|53_|56_|57_)"),
-    ("K. Data audits", "Checks of the input objects that changed downstream analyses (counts layer, sex labels).", r"^(38[acd]_|41)"),
-    ("L. Figures, tables, reports (infrastructure)", "Assembly of manuscript/response figures and tables, report, deck, audits. No new statistics.",
-     r"^(10_|11_|15_|18_|25_|33_reorg|33b_|47_figure|51_|52_fig2e|35_fig2|60_|62_|66_|67_|99_)"),
-]
-
-
-def theme(s):
-    for t, _, rx in THEMES:
-        if re.search(rx, s):
-            return t
-    return "M. Other"
-
-
-d["theme"] = d.script.map(theme)
-
+# ---- first-round notebooks and other files (hand-written descriptions)
+NB = {
+    "QC_full_pipeline.ipynb": ("J. M. Barba-Reyes", "first round", "Nucleus QC: metrics, Scrublet doublets, thresholds, counts–genes deviation, marker-contamination flags"),
+    "loompy_to_anndata.ipynb": ("S. Marco Salas", "first round", "Converts the loom files to h5ad and combines glia, neurons and a reference object; the only record of how the combined snRNA-seq object was assembled"),
+    "process_to_anndata.ipynb": ("S. Marco Salas", "exploratory", "Combining objects and first astrocyte clustering trials"),
+    "Astrocytes_Clustering_pipeline.ipynb": ("J. M. Barba-Reyes", "first round", "Astrocyte HVGs, PCA, Harmony (batch), Louvain with re-splits, PAGA"),
+    "Microglia_Clustering_pipeline.ipynb": ("J. M. Barba-Reyes", "first round", "Microglia HVGs, PCA, Harmony (batch), Louvain, PAGA"),
+    "Astrocytes_Annotation_pipeline.ipynb": ("J. M. Barba-Reyes", "first round", "Astrocyte markers (pairwise Wilcoxon) and cluster → A0/AR1/AR2/WMA/ARP/SVZC/EC labels"),
+    "Microglia_Annotation_pipeline.ipynb": ("J. M. Barba-Reyes", "first round", "Microglia markers and cluster → MH/MH_HSP/M1/DAM/PM labels, dendrogram"),
+    "4_match_celltypes_with_martirosyan.ipynb": ("S. Marco Salas", "first round", "Similarity of the subpopulations to the Martirosyan substantia nigra atlas"),
+    "4_match_celltypes_with_siletti.ipynb": ("S. Marco Salas", "first round", "Similarity of the subpopulations to the Siletti non-neuronal atlas"),
+    "Astrocytes_Compositional_Analysis_CLR.ipynb": ("J. M. Barba-Reyes", "first round", "Astrocyte CLR composition, PD vs control and sex per region"),
+    "Microglia_Compositional_Analysis_CLR.ipynb": ("J. M. Barba-Reyes", "first round", "Microglia CLR composition, PD vs control per region"),
+    "Astrocytes_Hotspot_Analysis.ipynb": ("J. M. Barba-Reyes", "first round", "Tests of precomputed Hotspot module scores between astrocyte subpopulations"),
+    "2_module_matching_sc_st.ipynb": ("S. Marco Salas", "first round", "Gene overlap between snRNA-seq and Xenium Hotspot modules"),
+    "0_patient_stratification.ipynb": ("S. Marco Salas", "first round", "First donor groups (AR1/AR2 > 10% of astrocytes) and composition plots; writes `complete_glia_with_patient_groups.h5ad`, the input of all numbered steps"),
+    "patpy_sc.ipynb": ("S. Marco Salas", "exploratory", "GloScope sample representation trial on snRNA-seq"),
+    "patpy_sc-astros.ipynb": ("S. Marco Salas", "exploratory", "GloScope trial on astrocytes"),
+    "patpy_sc-compositional.ipynb": ("S. Marco Salas", "exploratory", "GloScope / compositional representation trial"),
+    "Astrocytes_DEA_scanpy_Region.ipynb": ("J. M. Barba-Reyes", "first round", "Astrocyte PD vs control Wilcoxon DE (cell level) and overlap with markers"),
+    "Microglia_DEA_scanpy_Region.ipynb": ("J. M. Barba-Reyes", "first round", "Microglia PD vs control Wilcoxon DE and overlap with markers"),
+    "1_deg_between_patient_groups-Copy1.ipynb": ("S. Marco Salas", "first round", "Group vs PD Wilcoxon DE, tiers, Venn/UpSet, GO"),
+    "5_deg_striatum_vs_caudate.ipynb": ("S. Marco Salas", "first round", "Caudate vs putamen DE in controls"),
+    "Astrocytes_Parkinson.ipynb": ("J. M. Barba-Reyes", "first round", "KEGG Parkinson's disease gene-set score by astrocyte subpopulation"),
+    "Microglia_Parkinson.ipynb": ("J. M. Barba-Reyes", "first round", "KEGG Parkinson's disease gene-set score by microglia subpopulation"),
+    "Astrocytes_GRNs_Analysis.ipynb": ("J. M. Barba-Reyes", "first round", "pySCENIC regulons in astrocytes"),
+    "Glia_LIANA.ipynb": ("J. M. Barba-Reyes", "first round", "LIANA astrocyte × microglia communication (its specificity filter was inverted; see docs/KNOWN_ISSUES.md)"),
+    "liana_deg_conditions.ipynb": ("S. Marco Salas", "exploratory", "LIANA + pyDESeq2 + decoupler by condition"),
+    "liana_deg_Reactivity.ipynb": ("S. Marco Salas", "exploratory", "LIANA + pyDESeq2 by Reactive group"),
+    "liana_deg_UPR.ipynb": ("S. Marco Salas", "exploratory", "LIANA + pyDESeq2 by UPR group"),
+    "Glia_Braak_association_analysis.ipynb": ("J. M. Barba-Reyes", "first round", "CLR composition vs Braak stage (legacy column; redone in step 19)"),
+    "3_match_modules_to_multiregion_pd.ipynb": ("S. Marco Salas", "first round", "Projects the modules onto the multi-region atlas; writes `multiregion_sc/*_with_modules.h5ad`"),
+    "6_xenium_panel_sufficiency.ipynb": ("S. Marco Salas", "revision", "Figures of the panel-sufficiency checks 6–8"),
+    "sccelffie.ipynb": ("S. Marco Salas", "exploratory", "scCellFie metabolic task scores"),
+    "0_download_gse68719.ipynb": ("S. Marco Salas", "exploratory", "Downloads bulk RNA-seq GSE68719"),
+    "1_signature_scoring.ipynb": ("S. Marco Salas", "exploratory", "Scores the programs in bulk RNA-seq (composition confounds it; not used)"),
+    "_build_notebooks.py": ("S. Marco Salas", "revision", "Builds the executed notebooks of steps 01–09 and 19"),
+}
+for name in present:
+    if re.match(r"^\d{2}_.*\.ipynb$", name) and name not in NB:
+        NB[name] = ("S. Marco Salas", "revision", f"Executed notebook showing the results of step {name[:2]}")
+PANEL_CHECKS = "Panel-sufficiency check (classifier, silhouette, UMAP/Harmony sweep, signature concordance or composition divergence)"
 STATUS_WHY = {
-    "manuscript": "Produces, or is a required upstream step of, a placed main/Extended Data panel or Supplementary Table.",
-    "response-only": "Cited in the point-by-point response (Response Figure or numbers in the text); not placed in the manuscript.",
-    "additional": "Computed during the revision but not placed; kept as additional analysis (it informed decisions or answers follow-up questions).",
-    "superseded": "Replaced by a later step (named in the row); kept so earlier numbers in the response history can be traced.",
-    "infrastructure": "Builds figures, tables or reports from results; no new analysis.",
+    "manuscript": "in a figure panel or table, or needed to make one",
+    "response-only": "cited in the point-by-point response only",
+    "additional": "computed but not placed; kept as additional analysis",
+    "superseded": "replaced by a later step; kept for traceability",
+    "infrastructure": "assembles figures, tables or reports",
 }
 
 
@@ -74,50 +121,116 @@ def status_key(s):
     return next((k for k in STATUS_WHY if str(s).startswith(k)), "?")
 
 
-lines = ["# Analysis catalogue (revision code)", "",
-         "Every script in `revision/scripts/`, grouped by question. Each row says what the script does, which data it uses, "
-         "what it writes, which steps must run first, and where its output ends up. The **status** column says why the script is in "
-         "the repository even when its result is not in the paper:", ""]
-for k, v in STATUS_WHY.items():
-    lines.append(f"- **{k}**: {v}")
-lines += ["", "Abbreviations for inputs: GLIA_H5AD = snRNA-seq glia/non-neuronal object `complete_glia_with_patient_groups.h5ad`; "
-          "GLIA_OBS = `Glia_OBS_1125_v2.csv`; META = donor metadata sheet (`Human_Samples_Combined_Metadata_v3.xlsx`, not public); "
-          "MODS = snRNA Hotspot module gene lists (`modules_sc/`); CELLSC = `results/02_cell_scores/glia_astro_micro_cell_scores.parquet`; "
-          "XEN_DOM / XEN_SREPC / XEN_SREP = Xenium objects (all cells with domains / grey-matter cells / GloScope representation) from the "
-          "Xenium repository; FULLARD = multi-region atlas with module scores; EXTV = external datasets; DEIN/DEOUT = `results/05_de/inputs|out`. "
-          "Environments: rsc = rapids_singlecell (Python), mast_rev (R), deck_rev, liana (see `envs/`). "
-          "The `used in` column records where each output went during the revision and may use working figure numbers; `docs/FIGURE_TO_CODE.md` is the authoritative map to the final figures.", ""]
+UPSTREAM = {"QC_full_pipeline.ipynb", "loompy_to_anndata.ipynb", "Astrocytes_Clustering_pipeline.ipynb", "Microglia_Clustering_pipeline.ipynb",
+            "Astrocytes_Annotation_pipeline.ipynb", "Microglia_Annotation_pipeline.ipynb", "0_patient_stratification.ipynb",
+            "3_match_modules_to_multiregion_pd.ipynb"}
+REDONE = {"Astrocytes_Compositional_Analysis_CLR.ipynb": "08", "Microglia_Compositional_Analysis_CLR.ipynb": "08",
+          "Astrocytes_DEA_scanpy_Region.ipynb": "05, 13", "Microglia_DEA_scanpy_Region.ipynb": "05, 13",
+          "1_deg_between_patient_groups-Copy1.ipynb": "05, 13", "Glia_Braak_association_analysis.ipynb": "19, 24",
+          "Glia_LIANA.ipynb": "31a–c"}
 
-counts = d.assign(s=d.status.map(status_key)).groupby("s").size().to_dict()
+
+def nb_status(name, origin):
+    if origin == "exploratory":
+        return "additional (exploratory)"
+    if re.match(r"^\d{2}_.*\.ipynb$", name):
+        return "results display"
+    if name in UPSTREAM:
+        return "upstream (makes the input objects)" + ("; manuscript" if panels.get(name) else "")
+    if name in REDONE:
+        return f"first round; redone in step {REDONE[name]}" + ("; manuscript" if panels.get(name) else "")
+    return "manuscript" if panels.get(name) else ("additional" if origin == "first round" else "response-only")
+
+
+# ---- per-folder READMEs and the index
+index = ["# analysis/", "",
+         "Every file of the analysis, by folder, in the order of the paper. **Origin**:",
+         "- `first round`: notebooks of the analysis before peer review;",
+         "- `revision`: numbered steps added or redone during the revision;",
+         "- `exploratory`: early trials, not used in the paper.",
+         "",
+         "**Paper** lists the panels each file makes (from `docs/FIGURE_TO_CODE.md`; RF = Response Figure, ST = Supplementary Table). "
+         "**Status** is explained in `docs/ANALYSIS_CATALOGUE.md`.", ""]
+by_folder = defaultdict(list)
+for name, newp in sorted(present.items(), key=lambda x: x[1]):
+    folder = newp.split("/")[1]
+    if name.endswith(".md"):
+        continue
+    if name in NB:
+        who, origin, what = NB[name]
+        by_folder[folder].append((name, origin, who, what, fmt_panels(name), nb_status(name, origin)))
+    elif name in set(d.script):
+        r = d[d.script == name].iloc[0]
+        by_folder[folder].append((name, "revision", "S. Marco Salas", cell(r.purpose), fmt_panels(name), status_key(r.status)))
+    elif re.match(r"^[678][a-g]?_", name):
+        by_folder[folder].append((name, "revision", "S. Marco Salas", PANEL_CHECKS, fmt_panels(name), "response-only"))
+    elif folder in ("_shared", "_checks", "color_maps"):
+        continue
+    else:
+        by_folder[folder].append((name, "?", "?", "?", fmt_panels(name), "?"))
+
+order = list(SC_TOPICS)
+for folder in order:
+    rows = by_folder.get(folder, [])
+    lines = [f"# {folder}", "", SC_TOPICS[folder], "",
+             "| file | origin | author | what it does | paper | status |", "|---|---|---|---|---|---|"]
+    for name, origin, who, what, pan, st in rows:
+        lines.append(f"| [`{name}`]({name}) | {origin} | {who} | {what} | {pan} | {st} |")
+    lines += ["", "Run order, inputs and outputs of the numbered steps: `docs/ANALYSIS_CATALOGUE.md` and `docs/PIPELINE_ORDER.md`. "
+              "Panel-by-panel map: `docs/FIGURE_TO_CODE.md`."]
+    (SC / "analysis" / folder / "README.md").write_text("\n".join(lines) + "\n")
+    index += [f"## [{folder}]({folder}/)", "", SC_TOPICS[folder], "",
+              "| file | origin | what it does | paper | status |", "|---|---|---|---|---|"]
+    index += [f"| `{n}` | {o} | {w} | {p} | {s} |" for n, o, _, w, p, s in rows] + [""]
+index += ["## [_shared](_shared/)", "", "`common.py` (paths, metadata loader, donor codes, unit table, BH correction, `glia_counts()` fix for the stored counts), "
+          "`style.py` (Arial, editable-PDF settings, manuscript palettes), `color_maps/` (exported colour codes).", "",
+          "## [_checks](_checks/)", "", "Small check scripts used during the revision: input audits (QC columns, counts layer, sex labels, label transfer), "
+          "ID and font audits, quick looks at single results, and `getlibs.py`, which downloads the gene-set libraries that several steps need.", ""]
+(SC / "analysis/README.md").write_text("\n".join(index) + "\n")
+(SC / "analysis/_shared/README.md").write_text("# _shared\n\nShared code imported by every step: `common.py` (paths, metadata loader, donor codes, "
+    "helpers), `style.py` (fonts, palettes, editable PDFs) and the manuscript colour maps (`color_maps/`). Scripts make this folder importable "
+    "with one `sys.path` line at their top.\n")
+(SC / "analysis/_checks/README.md").write_text("# _checks\n\nAd-hoc check scripts written during the revision. They are not pipeline steps, "
+    "except `getlibs.py`, which downloads the gene-set libraries (Enrichr GO BP 2023, Reactome 2024, Hallmark 2020, KEGG 2021, WikiPathways 2024) "
+    "that steps 22b, 24d, 28_fig4_de, 30b, 32b, 32e, 35a_reactivity, 35e, 36c, 43 and 58 read. The others audit inputs (QC columns, counts layer, "
+    "sex labels, label transfer), donor IDs and fonts, or redraw single report figures.\n")
+
+# ---- catalogue
+lines = ["# Analysis catalogue (numbered steps)", "",
+         "Every numbered script, by folder. Each row gives what the script does, which data it uses, what it writes, which steps must run first, "
+         "the environment, where its output was used during the revision (working figure numbers; the final map is `docs/FIGURE_TO_CODE.md`) and its status:", ""]
+lines += [f"- **{k}**: {v}." for k, v in STATUS_WHY.items()]
+lines += ["", "Abbreviations: GLIA_H5AD = `complete_glia_with_patient_groups.h5ad`; GLIA_OBS = `Glia_OBS_1125_v2.csv`; META = donor metadata sheet (restricted); "
+          "MODS = Hotspot module gene lists (`modules_sc/`); CELLSC = `results/02_cell_scores/glia_astro_micro_cell_scores.parquet`; XEN_DOM / XEN_SREPC / XEN_SREP = "
+          "Xenium objects from the Xenium repository; FULLARD = multi-region atlas with module scores; EXTV = external datasets; DEIN/DEOUT = `results/05_de/inputs|out`. "
+          "Environments: rsc = rapids_singlecell, mast_rev (R), deck_rev, liana (`envs/`).", ""]
+counts = d.status.map(status_key).value_counts().to_dict()
 lines += ["Counts by status: " + ", ".join(f"{k} {v}" for k, v in sorted(counts.items())), ""]
-
-order = [t for t, _, _ in THEMES] + ["M. Other"]
-why = {t: w for t, w, _ in THEMES}
-for t in order:
-    sub = d[d.theme == t].sort_values("script")
+for folder in ["_shared"] + order:
+    sub = d[d.folder == folder].sort_values("script")
     if sub.empty:
         continue
-    lines += [f"## {t}", "", why.get(t, ""), "",
+    lines += [f"## {folder}", "", SC_TOPICS.get(folder, "Shared code."), "",
               "| script | what it does | modality | inputs | outputs | needs first | env / SLURM | used in | status | notes |",
               "|---|---|---|---|---|---|---|---|---|---|"]
     for _, r in sub.iterrows():
-        cells = [f"`{r.script}`", r.purpose, r.modality, r.main_inputs, r.outputs, r.upstream_scripts, r.slurm_env,
-                 r.final_panels, r.status, r.notes]
-        lines.append("| " + " | ".join(anon(c).replace("|", "/").replace("\n", " ") for c in cells) + " |")
+        lines.append("| " + " | ".join(cell(c) for c in [f"`{r.script}`", r.purpose, r.modality, r.main_inputs, r.outputs, r.upstream_scripts,
+                                                          r.slurm_env, r.final_panels, r.status, r.notes]) + " |")
     lines.append("")
+(SC / "docs/ANALYSIS_CATALOGUE.md").write_text("\n".join(lines) + "\n")
 
-out = W / "PD_striatial_scRNAseq/docs/ANALYSIS_CATALOGUE.md"
-out.parent.mkdir(parents=True, exist_ok=True)
-out.write_text("\n".join(lines) + "\n")
-
-# Xenium repo: same rows, restricted to the scripts published there
-xe_scripts = {p.name for p in (W / "PD_striatal_xenium/revision/scripts").glob("*")}
-xs = d[d.script.isin(xe_scripts)].sort_values("script")
-xl = ["# Spatial revision scripts: catalogue", "",
-      "Rows copied from the full catalogue in the snRNA-seq repository (`docs/ANALYSIS_CATALOGUE.md`).", "",
-      "| script | what it does | modality | inputs | outputs | needs first | used in | status |", "|---|---|---|---|---|---|---|---|"]
-for _, r in xs.iterrows():
-    xl.append("| " + " | ".join(anon(c).replace("|", "/") for c in [f"`{r.script}`", r.purpose, r.modality, r.main_inputs, r.outputs,
-                                                                       r.upstream_scripts, r.final_panels, r.status]) + " |")
-(W / "PD_striatal_xenium/revision/CATALOGUE.md").write_text("\n".join(xl) + "\n")
-print(d.theme.value_counts().to_string()); print("missing from inventory:", missing)
+# ---- Xenium repo catalogue
+xl = json.load(open(W / "_stage/layout_map_xe.json"))
+xs = {Path(n).name: n for n in xl.values() if n and n.startswith("notebooks/") and n.endswith(".py")}
+rows = d[d.script.isin(xs)].sort_values("script")
+out = ["# Spatial analysis scripts", "",
+       "Numbered steps of the shared pipeline that use the Xenium data, by folder. The same files are part of the full pipeline in "
+       "Moldia/PD_striatial_scRNAseq, which also has `docs/FIGURE_TO_CODE.md`, `docs/PIPELINE_ORDER.md` and `docs/KNOWN_ISSUES.md`.", "",
+       "| script | folder | what it does | inputs | outputs | needs first | paper | status |", "|---|---|---|---|---|---|---|---|"]
+for _, r in rows.iterrows():
+    out.append("| " + " | ".join(cell(c) for c in [f"`{r.script}`", f"`{Path(xs[r.script]).parent}`", r.purpose, r.main_inputs, r.outputs,
+                                                     r.upstream_scripts, fmt_panels(r.script), status_key(r.status)]) + " |")
+(XE / "docs").mkdir(exist_ok=True)
+(XE / "docs/SPATIAL_SCRIPTS_CATALOGUE.md").write_text("\n".join(out) + "\n")
+print("folders:", {k: len(v) for k, v in by_folder.items()})
+print("unknown rows:", [(f, r[0]) for f, rs in by_folder.items() for r in rs if r[1] == "?"])
