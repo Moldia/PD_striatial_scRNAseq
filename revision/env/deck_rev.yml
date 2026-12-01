@@ -1,0 +1,12 @@
+name: deck_rev
+channels: [conda-forge]
+dependencies:
+  - python=3.11
+  - python-pptx
+  - matplotlib
+  - pandas
+  - numpy
+  - scipy
+  - seaborn
+  - pymupdf
+  - pyarrow
